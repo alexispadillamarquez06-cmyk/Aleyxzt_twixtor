@@ -1,1 +1,13 @@
-[]
+[[
+    {
+        "title": "Twixtor de Prueba",
+        "description": "Este es un edit de prueba para verificar que la web y los botones funcionan correctamente.",
+        "link": "https://google.com",
+        "category": "Anime",
+        "thumbnail": "https://i.ibb.co/7X05K8X/anime.jpg",
+        "views": 10,
+        "downloads": 3,
+        "date": "11/08/2026"
+    }
+]
+
