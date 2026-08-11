@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twixtor Hub</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6366f1', dark: '#0f172a', darker: '#020617' } } } }
+    </script>
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tu archivo de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-darker text-white font-sans min-h-screen">
+
+    <!-- Barra de navegación -->
+    <nav class="bg-dark shadow-lg sticky top-0 z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary cursor-pointer" onclick="goHome()">
+                <i class="fa-solid fa-play"></i> Twixtor Hub
+            </h1>
+            <div class="flex space-x-4">
+                <input type="text" id="searchInput" placeholder="Buscar twixtor..." class="bg-gray-900 border border-gray-700 rounded-full px-4 py-1 text-sm focus:outline-none focus:border-primary hidden sm:block">
+            </div>
+        </div>
+    </nav>
+
+    <!-- VISTA PRINCIPAL (Catálogo) -->
+    <div id="mainView" class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Buscador Móvil -->
+        <input type="text" id="searchInputMobile" placeholder="Buscar..." class="w-full bg-gray-900 border border-gray-700 rounded-full px-4 py-2 mb-6 sm:hidden focus:outline-none focus:border-primary">
+
+        <!-- Categorías -->
+        <div class="flex overflow-x-auto space-x-3 mb-8 pb-2 scrollbar-hide" id="categoriesContainer">
+            <button onclick="filterCategory('Todo')" class="cat-btn active px-4 py-1 rounded-full bg-primary text-white text-sm font-semibold whitespace-nowrap">Todo</button>
+            <button onclick="filterCategory('Anime')" class="cat-btn px-4 py-1 rounded-full bg-gray-800 text-gray-300 text-sm hover:bg-gray-700 whitespace-nowrap">Anime</button>
+            <button onclick="filterCategory('Edits')" class="cat-btn px-4 py-1 rounded-full bg-gray-800 text-gray-300 text-sm hover:bg-gray-700 whitespace-nowrap">Edits</button>
+            <button onclick="filterCategory('Juegos')" class="cat-btn px-4 py-1 rounded-full bg-gray-800 text-gray-300 text-sm hover:bg-gray-700 whitespace-nowrap">Juegos</button>
+        </div>
+
+        <h2 class="text-xl font-bold mb-4 border-l-4 border-primary pl-2">Recientes & Destacados</h2>
+        
+        <!-- Aquí aparecen las tarjetas -->
+        <div id="twixtorGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="col-span-full text-center text-gray-500 py-10" id="loadingText">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-3"></i><br>Cargando Twixtors...
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA INDIVIDUAL (Al hacer clic en un Twixtor) -->
+    <div id="singleView" class="max-w-4xl mx-auto px-4 py-8 hidden">
+        <button onclick="goHome()" class="text-gray-400 hover:text-white mb-6 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Volver al inicio
+        </button>
+        
+        <div class="bg-dark rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+            <img id="singleImg" src="" alt="Thumbnail" class="w-full h-64 sm:h-96 object-cover">
+            <div class="p-6 sm:p-8">
+                <span id="singleCat" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"></span>
+                <h1 id="singleTitle" class="text-3xl font-bold mt-4 mb-2"></h1>
+                
+                <div class="flex items-center space-x-4 text-gray-400 text-sm mb-6 border-b border-gray-800 pb-4">
+                    <span><i class="fa-solid fa-eye mr-1"></i> <span id="singleViews">0</span></span>
+                    <span><i class="fa-solid fa-download mr-1"></i> <span id="singleDownloads">0</span></span>
+                    <span><i class="fa-solid fa-calendar mr-1"></i> <span id="singleDate"></span></span>
+                </div>
+
+                <p id="singleDesc" class="text-gray-300 leading-relaxed mb-8 whitespace-pre-line"></p>
+                
+                <button id="downloadBtn" class="w-full sm:w-auto bg-gradient-to-r from-primary to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition duration-300 text-center block">
+                    <i class="fa-solid fa-cloud-arrow-down mr-2"></i> DESCARGAR TWIXTOR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tu archivo de lógica -->
+    <script src="app.js"></script>
+</body>
+</html>
